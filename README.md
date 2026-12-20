@@ -17,12 +17,13 @@ scripts/demo_receipt.sh runs in read-only mode without mutating frozen baseline 
 
 ## Per-Arm Summary (Seeds 0, 7, 42 — derived_proxy)
 
-Slug      | SLA Tier            | Gate   | Control Loop Mean (ms) | Gate Throughput (/hr) | SLA-Eligible (/hr)
-5k15k     | above_retention_cap | PASS   | 2.032                  | 92.5784               | 0.0000
-10k10k    | above_retention_cap | PASS   | 1.952                  | 92.4498               | 0.0000
-15k5k     | full_sla_pass       | PASS   | 1.814                  | 93.2230               | 93.2230
-18k2k     | gain_floor_conflict | PASS   | 1.988                  | 93.7793               | 0.0000
-rejected  | rejected_hold       | REJECT | 0.252                  | 92.7214               | 0.0000
+| Slug | SLA Tier | Gate | Control Loop Mean (ms) | Gate Throughput (/hr) | SLA-Eligible (/hr) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `5k15k` | `above_retention_cap` | `PASS` | 2.032 | 92.5784 | 0.0000 |
+| `10k10k` | `above_retention_cap` | `PASS` | 1.952 | 92.4498 | 0.0000 |
+| `15k5k` | `full_sla_pass` | `PASS` | 1.814 | 93.2230 | 93.2230 |
+| `18k2k` | `gain_floor_conflict` | `PASS` | 1.988 | 93.7793 | 0.0000 |
+| `rejected` | `rejected_hold` | `REJECT` | 0.252 | 92.7214 | 0.0000 |
 
 ## Repository Structure
 
