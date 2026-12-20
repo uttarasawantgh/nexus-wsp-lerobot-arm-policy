@@ -42,6 +42,10 @@ chmod +x demo_receipt.sh
 
 * Inspiration: Inspired by https://github.com/uttarasawantgh/agent48_wsp_pendulum_lerobot (WSP policy synthesis on LeRobot/Pendulum-v1); this repository extends the SO-101 governance harness rather than forking an external codebase.
 * Nexus role: Used offline during development and verification (scaffolding and condensing /demo_receipt.sh around matrix_ops_summary.json and safety_recovery/results.json). No Nexus calls occur inside the SO-101 control loop.
+* Nexus savings: User based-87% savings $3 spend vs Opus $24 spend, Model based-DeepSeek model savings >50%
+<img width="1227" height="437" alt="image" src="https://github.com/user-attachments/assets/aa9dd018-4d43-400f-8229-a5b16c7d5d5c" />
+<img width="767" height="140" alt="image" src="https://github.com/user-attachments/assets/e038d6d0-195c-438d-8ccd-4dbda6fde373" />
+
 
 ## Acknowledgements
 
