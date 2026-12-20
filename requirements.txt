@@ -1,0 +1,6 @@
+mujoco>=3.3.7,<3.9
+gymnasium>=1.0
+numpy
+huggingface_hub
+imageio
+imageio-ffmpeg

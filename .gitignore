@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.mp4
+.pytest_cache/
+artifacts/
+*.pt
+*.mp4
+*.log
+*.json
