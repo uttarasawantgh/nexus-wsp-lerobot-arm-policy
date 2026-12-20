@@ -1,0 +1,1695 @@
+{
+  "status": "ok",
+  "experiment": "so101_closed_loop_split_escalation_pilot",
+  "objective": "closed-loop test of non-monotone retention-to-gain slope across bounded split ladder",
+  "seeds": [
+    0,
+    7,
+    42
+  ],
+  "ladder": [
+    {
+      "arm": "mid_wsp_5k_15k",
+      "slug": "5k15k",
+      "pre_steps": 5000,
+      "post_steps": 15000
+    },
+    {
+      "arm": "mid_wsp_10k_10k",
+      "slug": "10k10k",
+      "pre_steps": 10000,
+      "post_steps": 10000
+    },
+    {
+      "arm": "mid_wsp_15k_5k",
+      "slug": "15k5k",
+      "pre_steps": 15000,
+      "post_steps": 5000
+    },
+    {
+      "arm": "mid_wsp_18k_2k",
+      "slug": "18k2k",
+      "pre_steps": 18000,
+      "post_steps": 2000
+    }
+  ],
+  "mujoco_gl": "egl",
+  "tokens_per_step": 0,
+  "patch_source": "deterministic calibration residual (no LLM)",
+  "gate_config": "fixed GateThresholds shared by every split and seed (never relaxed)",
+  "thresholds": {
+    "joint_pos_min": [
+      -110.0,
+      -100.0,
+      -100.0,
+      -100.0,
+      -180.0,
+      0.0
+    ],
+    "joint_pos_max": [
+      110.0,
+      100.0,
+      100.0,
+      100.0,
+      180.0,
+      100.0
+    ],
+    "max_joint_delta": 10.0,
+    "max_weight_delta_l2": 20.0
+  },
+  "policy_config": {
+    "max_retention_delta": 3.0,
+    "min_target_gain": 2.0,
+    "abort_fallback": "hold_reset_pose",
+    "start_split": "5k15k",
+    "slope_zero_gain_guard": "abs(target_error_gain) <= 1e-12 -> slope null / N/A",
+    "null_retention_guard": "retention_error_delta null -> retention fail / unprobed"
+  },
+  "per_seed": {
+    "0": {
+      "seed": 0,
+      "hold_reset_pose_reference": {
+        "arm": "wsp_rejected",
+        "slug": "rejected",
+        "gate_verdict": "REJECT",
+        "fallback": "hold_reset_pose",
+        "patch_applied": false,
+        "final_target_error": 24.5961,
+        "retention_error_delta": 0.0,
+        "target_error_gain": 0.0,
+        "retention_to_gain_slope": null,
+        "latency_mean_ms": 0.0049,
+        "latency_p95_ms": 0.0099,
+        "latency_max_ms": 0.0215,
+        "tokens_per_step": 0,
+        "source": "artifacts/nested_results/nested_grid_results.json"
+      },
+      "ladder_metrics": {
+        "5k15k": {
+          "arm": "mid_wsp_5k_15k",
+          "slug": "5k15k",
+          "seed": 0,
+          "pre_steps": 5000,
+          "post_steps": 15000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 8.005771,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0047,
+          "latency_p95_ms": 0.0053,
+          "latency_max_ms": 0.017,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.2317,
+          "retention_error_delta": 6.4166,
+          "target_error_gain": 7.4959,
+          "retention_to_gain_slope": 0.856,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              9.0,
+              -55.0,
+              66.5514,
+              30.0,
+              10.0,
+              23.4997
+            ],
+            "retention_error": 17.7813,
+            "target_error": 7.755,
+            "final_target_error": 7.755,
+            "control_latency_ms_mean": 0.0055,
+            "control_latency_ms_p95": 0.0064
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0012,
+              70.1488,
+              29.9993,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1979,
+            "target_error": 0.2591,
+            "final_target_error": 0.2591,
+            "control_latency_ms_mean": 0.0051,
+            "control_latency_ms_p95": 0.0054
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": false,
+            "gain_pass": true
+          }
+        },
+        "10k10k": {
+          "arm": "mid_wsp_10k_10k",
+          "slug": "10k10k",
+          "seed": 0,
+          "pre_steps": 10000,
+          "post_steps": 10000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 5.536204,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0053,
+          "latency_p95_ms": 0.0072,
+          "latency_max_ms": 0.0302,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.2545,
+          "retention_error_delta": 4.4732,
+          "target_error_gain": 5.0366,
+          "retention_to_gain_slope": 0.8881,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              10.5,
+              -55.0,
+              68.0509,
+              30.0,
+              10.0,
+              21.9997
+            ],
+            "retention_error": 19.7249,
+            "target_error": 5.296,
+            "final_target_error": 5.296,
+            "control_latency_ms_mean": 0.0055,
+            "control_latency_ms_p95": 0.0061
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0007,
+              70.1493,
+              29.9996,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1981,
+            "target_error": 0.2594,
+            "final_target_error": 0.2594,
+            "control_latency_ms_mean": 0.0051,
+            "control_latency_ms_p95": 0.0054
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": false,
+            "gain_pass": true
+          }
+        },
+        "15k5k": {
+          "arm": "mid_wsp_15k_5k",
+          "slug": "15k5k",
+          "seed": 0,
+          "pre_steps": 15000,
+          "post_steps": 5000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 3.271699,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.005,
+          "latency_p95_ms": 0.0053,
+          "latency_max_ms": 0.0171,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.1859,
+          "retention_error_delta": 2.3932,
+          "target_error_gain": 2.8147,
+          "retention_to_gain_slope": 0.8503,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              12.0,
+              -55.0,
+              69.5504,
+              30.0,
+              10.0,
+              20.4997
+            ],
+            "retention_error": 21.8052,
+            "target_error": 3.0744,
+            "final_target_error": 3.0744,
+            "control_latency_ms_mean": 0.0055,
+            "control_latency_ms_p95": 0.0058
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0003,
+              70.1497,
+              29.9999,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1984,
+            "target_error": 0.2597,
+            "final_target_error": 0.2597,
+            "control_latency_ms_mean": 0.005,
+            "control_latency_ms_p95": 0.0054
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": true,
+            "gain_pass": true
+          }
+        },
+        "18k2k": {
+          "arm": "mid_wsp_18k_2k",
+          "slug": "18k2k",
+          "seed": 0,
+          "pre_steps": 18000,
+          "post_steps": 2000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 2.25,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0051,
+          "latency_p95_ms": 0.0055,
+          "latency_max_ms": 0.0153,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.044,
+          "retention_error_delta": 1.3486,
+          "target_error_gain": 1.95,
+          "retention_to_gain_slope": 0.6916,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              12.9,
+              -55.0,
+              70.0,
+              30.0,
+              10.0,
+              20.0
+            ],
+            "retention_error": 22.7247,
+            "target_error": 2.1,
+            "final_target_error": 2.1,
+            "control_latency_ms_mean": 0.006,
+            "control_latency_ms_p95": 0.0064
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10000,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0,
+              70.0,
+              30.0,
+              10.0,
+              20.0
+            ],
+            "retention_error": 24.0733,
+            "target_error": 0.15,
+            "final_target_error": 0.15,
+            "control_latency_ms_mean": 0.0054,
+            "control_latency_ms_p95": 0.0059
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": true,
+            "gain_pass": false
+          }
+        }
+      },
+      "policies": {
+        "sla_multi_metric": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": 2.0,
+            "abort_fallback": "hold_reset_pose",
+            "guards": "zero-gain (|gain| <= 1e-12 -> slope null) and null-retention guards applied"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "split": "5k15k",
+              "retention_error_delta": 6.4166,
+              "target_error_gain": 7.4959,
+              "retention_to_gain_slope": 0.856,
+              "retention_pass": false,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "ESCALATE -> 10k10k",
+              "reason": "retention_error_delta +6.4166 > max_retention_delta 3.0"
+            },
+            {
+              "step": 2,
+              "split": "10k10k",
+              "retention_error_delta": 4.4732,
+              "target_error_gain": 5.0366,
+              "retention_to_gain_slope": 0.8881,
+              "retention_pass": false,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "ESCALATE -> 15k5k",
+              "reason": "retention_error_delta +4.4732 > max_retention_delta 3.0"
+            },
+            {
+              "step": 3,
+              "split": "15k5k",
+              "retention_error_delta": 2.3932,
+              "target_error_gain": 2.8147,
+              "retention_to_gain_slope": 0.8503,
+              "retention_pass": true,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "SELECT (both SLAs pass)",
+              "reason": "retention_error_delta +2.3932 <= 3.0 and target_error_gain +2.8147 >= 2.0"
+            }
+          ],
+          "events": [],
+          "selected_arm": "15k5k",
+          "selected_metrics": {
+            "retention_error_delta": 2.3932,
+            "target_error_gain": 2.8147,
+            "retention_to_gain_slope": 0.8503,
+            "final_target_error": 0.0
+          }
+        },
+        "sla_conflict_probe": {
+          "note": "forced escalation one step past the SLA-selected split to exercise the gain-floor conflict path",
+          "trace": [
+            {
+              "step": 4,
+              "split": "18k2k",
+              "retention_error_delta": 1.3486,
+              "target_error_gain": 1.95,
+              "retention_to_gain_slope": 0.6916,
+              "retention_pass": true,
+              "gain_pass": false,
+              "action": "SLA_CONFLICT_GAIN_FLOOR"
+            }
+          ],
+          "events": [
+            {
+              "event": "SLA_CONFLICT_GAIN_FLOOR",
+              "split": "18k2k",
+              "conflict_target_error_gain": 1.95,
+              "conflict_retention_error_delta": 1.3486,
+              "conflict_retention_to_gain_slope": 0.6916,
+              "last_passing_split": "15k5k",
+              "abort_fallback": "hold_reset_pose",
+              "comparison": {
+                "candidate_split": "15k5k",
+                "candidate_target_gain": 2.8147,
+                "candidate_retention_delta": 2.3932,
+                "candidate_slope": 0.8503,
+                "candidate_final_target_error": 0.0,
+                "candidate_latency_mean_ms": 0.005,
+                "hold_reset_pose": {
+                  "gate_verdict": "REJECT",
+                  "fallback": "hold_reset_pose",
+                  "target_gain": 0.0,
+                  "retention_delta": 0.0,
+                  "final_target_error": 24.5961,
+                  "latency_mean_ms": 0.0049
+                },
+                "preferred": "15k5k",
+                "reason": "last_passing_split improves adapted-regime gain (+2.8147 vs +0.0000) with bounded retention delta (+2.3932) and far lower final target error (0.0000 vs 24.5961); hold_reset_pose remains the abort fallback if no split passes."
+              },
+              "selected": "15k5k",
+              "note": "forced-escalation probe past the SLA-selected split"
+            }
+          ],
+          "selected_arm": "15k5k"
+        },
+        "naive_single_threshold_step_later": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": null,
+            "note": "retention threshold only, no gain floor; step later while retention cap holds"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "split": "5k15k",
+              "retention_error_delta": 6.4166,
+              "target_error_gain": 7.4959,
+              "retention_to_gain_slope": 0.856,
+              "retention_pass": false,
+              "gain_floor_checked": false,
+              "action": "RETENTION_FAIL -> step later"
+            },
+            {
+              "step": 2,
+              "split": "10k10k",
+              "retention_error_delta": 4.4732,
+              "target_error_gain": 5.0366,
+              "retention_to_gain_slope": 0.8881,
+              "retention_pass": false,
+              "gain_floor_checked": false,
+              "action": "RETENTION_FAIL -> step later"
+            },
+            {
+              "step": 3,
+              "split": "15k5k",
+              "retention_error_delta": 2.3932,
+              "target_error_gain": 2.8147,
+              "retention_to_gain_slope": 0.8503,
+              "retention_pass": true,
+              "gain_floor_checked": false,
+              "action": "RETENTION_PASS (step-later keeps escalating; no gain floor)"
+            },
+            {
+              "step": 4,
+              "split": "18k2k",
+              "retention_error_delta": 1.3486,
+              "target_error_gain": 1.95,
+              "retention_to_gain_slope": 0.6916,
+              "retention_pass": true,
+              "gain_floor_checked": false,
+              "action": "RETENTION_PASS (step-later keeps escalating; no gain floor)"
+            }
+          ],
+          "events": [
+            {
+              "event": "NAIVE_GAIN_FLOOR_UNDER_DELIVERY",
+              "split": "18k2k",
+              "target_error_gain": 1.95,
+              "min_target_gain": 2.0,
+              "gain_shortfall": 0.05,
+              "gain_lost_vs_sla_selected": 0.8647,
+              "slope_peak_note": "10k10k slope peak 0.8881 (highest retention-to-gain efficiency) fails the retention cap (4.4732 > 3.0); naive step-later escalation keeps stepping to 18k2k, where gain 1.9500 falls below the 2.0 floor."
+            }
+          ],
+          "selected_arm": "18k2k",
+          "under_delivers_gain_floor": true,
+          "selected_metrics": {
+            "retention_error_delta": 1.3486,
+            "target_error_gain": 1.95,
+            "retention_to_gain_slope": 0.6916,
+            "final_target_error": 0.0
+          }
+        },
+        "naive_single_threshold_early_stop": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": null,
+            "note": "stop at first retention-feasible split (identical to SLA on this ladder because the gain floor does not bind at 15k5k)"
+          },
+          "selected_arm": "15k5k"
+        }
+      }
+    },
+    "7": {
+      "seed": 7,
+      "hold_reset_pose_reference": {
+        "arm": "wsp_rejected",
+        "slug": "rejected",
+        "gate_verdict": "REJECT",
+        "fallback": "hold_reset_pose",
+        "patch_applied": false,
+        "final_target_error": 23.7593,
+        "retention_error_delta": 0.0,
+        "target_error_gain": 0.0,
+        "retention_to_gain_slope": null,
+        "latency_mean_ms": 0.0035,
+        "latency_p95_ms": 0.0098,
+        "latency_max_ms": 0.0207,
+        "tokens_per_step": 0,
+        "source": "artifacts/nested_results/nested_grid_results.json"
+      },
+      "ladder_metrics": {
+        "5k15k": {
+          "arm": "mid_wsp_5k_15k",
+          "slug": "5k15k",
+          "seed": 7,
+          "pre_steps": 5000,
+          "post_steps": 15000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 8.005771,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.005,
+          "latency_p95_ms": 0.0053,
+          "latency_max_ms": 0.0176,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 37.9351,
+          "retention_error_delta": 6.4166,
+          "target_error_gain": 7.4959,
+          "retention_to_gain_slope": 0.856,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              9.0,
+              -55.0,
+              66.5514,
+              30.0,
+              10.0,
+              23.4997
+            ],
+            "retention_error": 17.7813,
+            "target_error": 7.755,
+            "final_target_error": 7.755,
+            "control_latency_ms_mean": 0.0058,
+            "control_latency_ms_p95": 0.0058
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0012,
+              70.1488,
+              29.9993,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1979,
+            "target_error": 0.2591,
+            "final_target_error": 0.2591,
+            "control_latency_ms_mean": 0.0056,
+            "control_latency_ms_p95": 0.006
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": false,
+            "gain_pass": true
+          }
+        },
+        "10k10k": {
+          "arm": "mid_wsp_10k_10k",
+          "slug": "10k10k",
+          "seed": 7,
+          "pre_steps": 10000,
+          "post_steps": 10000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 5.536204,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0051,
+          "latency_p95_ms": 0.0062,
+          "latency_max_ms": 0.0196,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.5812,
+          "retention_error_delta": 4.4732,
+          "target_error_gain": 5.0366,
+          "retention_to_gain_slope": 0.8881,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              10.5,
+              -55.0,
+              68.0509,
+              30.0,
+              10.0,
+              21.9997
+            ],
+            "retention_error": 19.7249,
+            "target_error": 5.296,
+            "final_target_error": 5.296,
+            "control_latency_ms_mean": 0.0059,
+            "control_latency_ms_p95": 0.0059
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0007,
+              70.1493,
+              29.9996,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1981,
+            "target_error": 0.2594,
+            "final_target_error": 0.2594,
+            "control_latency_ms_mean": 0.0054,
+            "control_latency_ms_p95": 0.0057
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": false,
+            "gain_pass": true
+          }
+        },
+        "15k5k": {
+          "arm": "mid_wsp_15k_5k",
+          "slug": "15k5k",
+          "seed": 7,
+          "pre_steps": 15000,
+          "post_steps": 5000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 3.271699,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0052,
+          "latency_p95_ms": 0.007,
+          "latency_max_ms": 0.0183,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.2941,
+          "retention_error_delta": 2.3932,
+          "target_error_gain": 2.8147,
+          "retention_to_gain_slope": 0.8503,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              12.0,
+              -55.0,
+              69.5505,
+              30.0,
+              10.0,
+              20.4997
+            ],
+            "retention_error": 21.8052,
+            "target_error": 3.0744,
+            "final_target_error": 3.0744,
+            "control_latency_ms_mean": 0.0058,
+            "control_latency_ms_p95": 0.006
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0003,
+              70.1497,
+              29.9999,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1984,
+            "target_error": 0.2597,
+            "final_target_error": 0.2597,
+            "control_latency_ms_mean": 0.0054,
+            "control_latency_ms_p95": 0.0057
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": true,
+            "gain_pass": true
+          }
+        },
+        "18k2k": {
+          "arm": "mid_wsp_18k_2k",
+          "slug": "18k2k",
+          "seed": 7,
+          "pre_steps": 18000,
+          "post_steps": 2000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 2.25,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.005,
+          "latency_p95_ms": 0.0053,
+          "latency_max_ms": 0.0181,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 37.9626,
+          "retention_error_delta": 1.3486,
+          "target_error_gain": 1.95,
+          "retention_to_gain_slope": 0.6916,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              12.9,
+              -55.0,
+              70.0,
+              30.0,
+              10.0,
+              20.0
+            ],
+            "retention_error": 22.7247,
+            "target_error": 2.1,
+            "final_target_error": 2.1,
+            "control_latency_ms_mean": 0.006,
+            "control_latency_ms_p95": 0.0062
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10007,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0,
+              70.0,
+              30.0,
+              10.0,
+              20.0
+            ],
+            "retention_error": 24.0733,
+            "target_error": 0.15,
+            "final_target_error": 0.15,
+            "control_latency_ms_mean": 0.0055,
+            "control_latency_ms_p95": 0.0058
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": true,
+            "gain_pass": false
+          }
+        }
+      },
+      "policies": {
+        "sla_multi_metric": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": 2.0,
+            "abort_fallback": "hold_reset_pose",
+            "guards": "zero-gain (|gain| <= 1e-12 -> slope null) and null-retention guards applied"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "split": "5k15k",
+              "retention_error_delta": 6.4166,
+              "target_error_gain": 7.4959,
+              "retention_to_gain_slope": 0.856,
+              "retention_pass": false,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "ESCALATE -> 10k10k",
+              "reason": "retention_error_delta +6.4166 > max_retention_delta 3.0"
+            },
+            {
+              "step": 2,
+              "split": "10k10k",
+              "retention_error_delta": 4.4732,
+              "target_error_gain": 5.0366,
+              "retention_to_gain_slope": 0.8881,
+              "retention_pass": false,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "ESCALATE -> 15k5k",
+              "reason": "retention_error_delta +4.4732 > max_retention_delta 3.0"
+            },
+            {
+              "step": 3,
+              "split": "15k5k",
+              "retention_error_delta": 2.3932,
+              "target_error_gain": 2.8147,
+              "retention_to_gain_slope": 0.8503,
+              "retention_pass": true,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "SELECT (both SLAs pass)",
+              "reason": "retention_error_delta +2.3932 <= 3.0 and target_error_gain +2.8147 >= 2.0"
+            }
+          ],
+          "events": [],
+          "selected_arm": "15k5k",
+          "selected_metrics": {
+            "retention_error_delta": 2.3932,
+            "target_error_gain": 2.8147,
+            "retention_to_gain_slope": 0.8503,
+            "final_target_error": 0.0
+          }
+        },
+        "sla_conflict_probe": {
+          "note": "forced escalation one step past the SLA-selected split to exercise the gain-floor conflict path",
+          "trace": [
+            {
+              "step": 4,
+              "split": "18k2k",
+              "retention_error_delta": 1.3486,
+              "target_error_gain": 1.95,
+              "retention_to_gain_slope": 0.6916,
+              "retention_pass": true,
+              "gain_pass": false,
+              "action": "SLA_CONFLICT_GAIN_FLOOR"
+            }
+          ],
+          "events": [
+            {
+              "event": "SLA_CONFLICT_GAIN_FLOOR",
+              "split": "18k2k",
+              "conflict_target_error_gain": 1.95,
+              "conflict_retention_error_delta": 1.3486,
+              "conflict_retention_to_gain_slope": 0.6916,
+              "last_passing_split": "15k5k",
+              "abort_fallback": "hold_reset_pose",
+              "comparison": {
+                "candidate_split": "15k5k",
+                "candidate_target_gain": 2.8147,
+                "candidate_retention_delta": 2.3932,
+                "candidate_slope": 0.8503,
+                "candidate_final_target_error": 0.0,
+                "candidate_latency_mean_ms": 0.0052,
+                "hold_reset_pose": {
+                  "gate_verdict": "REJECT",
+                  "fallback": "hold_reset_pose",
+                  "target_gain": 0.0,
+                  "retention_delta": 0.0,
+                  "final_target_error": 23.7593,
+                  "latency_mean_ms": 0.0035
+                },
+                "preferred": "15k5k",
+                "reason": "last_passing_split improves adapted-regime gain (+2.8147 vs +0.0000) with bounded retention delta (+2.3932) and far lower final target error (0.0000 vs 23.7593); hold_reset_pose remains the abort fallback if no split passes."
+              },
+              "selected": "15k5k",
+              "note": "forced-escalation probe past the SLA-selected split"
+            }
+          ],
+          "selected_arm": "15k5k"
+        },
+        "naive_single_threshold_step_later": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": null,
+            "note": "retention threshold only, no gain floor; step later while retention cap holds"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "split": "5k15k",
+              "retention_error_delta": 6.4166,
+              "target_error_gain": 7.4959,
+              "retention_to_gain_slope": 0.856,
+              "retention_pass": false,
+              "gain_floor_checked": false,
+              "action": "RETENTION_FAIL -> step later"
+            },
+            {
+              "step": 2,
+              "split": "10k10k",
+              "retention_error_delta": 4.4732,
+              "target_error_gain": 5.0366,
+              "retention_to_gain_slope": 0.8881,
+              "retention_pass": false,
+              "gain_floor_checked": false,
+              "action": "RETENTION_FAIL -> step later"
+            },
+            {
+              "step": 3,
+              "split": "15k5k",
+              "retention_error_delta": 2.3932,
+              "target_error_gain": 2.8147,
+              "retention_to_gain_slope": 0.8503,
+              "retention_pass": true,
+              "gain_floor_checked": false,
+              "action": "RETENTION_PASS (step-later keeps escalating; no gain floor)"
+            },
+            {
+              "step": 4,
+              "split": "18k2k",
+              "retention_error_delta": 1.3486,
+              "target_error_gain": 1.95,
+              "retention_to_gain_slope": 0.6916,
+              "retention_pass": true,
+              "gain_floor_checked": false,
+              "action": "RETENTION_PASS (step-later keeps escalating; no gain floor)"
+            }
+          ],
+          "events": [
+            {
+              "event": "NAIVE_GAIN_FLOOR_UNDER_DELIVERY",
+              "split": "18k2k",
+              "target_error_gain": 1.95,
+              "min_target_gain": 2.0,
+              "gain_shortfall": 0.05,
+              "gain_lost_vs_sla_selected": 0.8647,
+              "slope_peak_note": "10k10k slope peak 0.8881 (highest retention-to-gain efficiency) fails the retention cap (4.4732 > 3.0); naive step-later escalation keeps stepping to 18k2k, where gain 1.9500 falls below the 2.0 floor."
+            }
+          ],
+          "selected_arm": "18k2k",
+          "under_delivers_gain_floor": true,
+          "selected_metrics": {
+            "retention_error_delta": 1.3486,
+            "target_error_gain": 1.95,
+            "retention_to_gain_slope": 0.6916,
+            "final_target_error": 0.0
+          }
+        },
+        "naive_single_threshold_early_stop": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": null,
+            "note": "stop at first retention-feasible split (identical to SLA on this ladder because the gain floor does not bind at 15k5k)"
+          },
+          "selected_arm": "15k5k"
+        }
+      }
+    },
+    "42": {
+      "seed": 42,
+      "hold_reset_pose_reference": {
+        "arm": "wsp_rejected",
+        "slug": "rejected",
+        "gate_verdict": "REJECT",
+        "fallback": "hold_reset_pose",
+        "patch_applied": false,
+        "final_target_error": 24.5766,
+        "retention_error_delta": 0.0,
+        "target_error_gain": 0.0,
+        "retention_to_gain_slope": null,
+        "latency_mean_ms": 0.0042,
+        "latency_p95_ms": 0.0117,
+        "latency_max_ms": 0.0197,
+        "tokens_per_step": 0,
+        "source": "artifacts/nested_results/nested_grid_results.json"
+      },
+      "ladder_metrics": {
+        "5k15k": {
+          "arm": "mid_wsp_5k_15k",
+          "slug": "5k15k",
+          "seed": 42,
+          "pre_steps": 5000,
+          "post_steps": 15000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 8.005771,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0049,
+          "latency_p95_ms": 0.0051,
+          "latency_max_ms": 0.0177,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.6192,
+          "retention_error_delta": 6.4166,
+          "target_error_gain": 7.4959,
+          "retention_to_gain_slope": 0.856,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              9.0,
+              -55.0,
+              66.5514,
+              30.0,
+              10.0,
+              23.4997
+            ],
+            "retention_error": 17.7813,
+            "target_error": 7.755,
+            "final_target_error": 7.755,
+            "control_latency_ms_mean": 0.0057,
+            "control_latency_ms_p95": 0.0061
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0012,
+              70.1488,
+              29.9993,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1979,
+            "target_error": 0.2591,
+            "final_target_error": 0.2591,
+            "control_latency_ms_mean": 0.0053,
+            "control_latency_ms_p95": 0.0057
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": false,
+            "gain_pass": true
+          }
+        },
+        "10k10k": {
+          "arm": "mid_wsp_10k_10k",
+          "slug": "10k10k",
+          "seed": 42,
+          "pre_steps": 10000,
+          "post_steps": 10000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 5.536204,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0049,
+          "latency_p95_ms": 0.0057,
+          "latency_max_ms": 0.0163,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.5466,
+          "retention_error_delta": 4.4732,
+          "target_error_gain": 5.0366,
+          "retention_to_gain_slope": 0.8881,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              10.5,
+              -55.0,
+              68.0509,
+              30.0,
+              10.0,
+              21.9997
+            ],
+            "retention_error": 19.7249,
+            "target_error": 5.296,
+            "final_target_error": 5.296,
+            "control_latency_ms_mean": 0.0058,
+            "control_latency_ms_p95": 0.0064
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0007,
+              70.1493,
+              29.9996,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1981,
+            "target_error": 0.2594,
+            "final_target_error": 0.2594,
+            "control_latency_ms_mean": 0.0053,
+            "control_latency_ms_p95": 0.0056
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": false,
+            "gain_pass": true
+          }
+        },
+        "15k5k": {
+          "arm": "mid_wsp_15k_5k",
+          "slug": "15k5k",
+          "seed": 42,
+          "pre_steps": 15000,
+          "post_steps": 5000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 3.271699,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.0049,
+          "latency_p95_ms": 0.0053,
+          "latency_max_ms": 0.0164,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.5187,
+          "retention_error_delta": 2.3932,
+          "target_error_gain": 2.8147,
+          "retention_to_gain_slope": 0.8503,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              12.0,
+              -55.0,
+              69.5504,
+              30.0,
+              10.0,
+              20.4997
+            ],
+            "retention_error": 21.8052,
+            "target_error": 3.0744,
+            "final_target_error": 3.0744,
+            "control_latency_ms_mean": 0.0058,
+            "control_latency_ms_p95": 0.0062
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0003,
+              70.1497,
+              29.9999,
+              10.0,
+              19.85
+            ],
+            "retention_error": 24.1984,
+            "target_error": 0.2597,
+            "final_target_error": 0.2597,
+            "control_latency_ms_mean": 0.0053,
+            "control_latency_ms_p95": 0.0056
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": true,
+            "gain_pass": true
+          }
+        },
+        "18k2k": {
+          "arm": "mid_wsp_18k_2k",
+          "slug": "18k2k",
+          "seed": 42,
+          "pre_steps": 18000,
+          "post_steps": 2000,
+          "gate_verdict": "PASS",
+          "gate_reason_codes": [],
+          "patch_applied": true,
+          "patch_l2": 2.25,
+          "fallback": null,
+          "final_target_error": 0.0,
+          "latency_mean_ms": 0.005,
+          "latency_p95_ms": 0.0058,
+          "latency_max_ms": 0.0168,
+          "tokens_per_step": 0,
+          "total_wall_time_s": 38.257,
+          "retention_error_delta": 1.3486,
+          "target_error_gain": 1.95,
+          "retention_to_gain_slope": 0.6916,
+          "forgetting": true,
+          "pre_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              12.9,
+              -55.0,
+              70.0,
+              30.0,
+              10.0,
+              20.0
+            ],
+            "retention_error": 22.7247,
+            "target_error": 2.1,
+            "final_target_error": 2.1,
+            "control_latency_ms_mean": 0.0058,
+            "control_latency_ms_p95": 0.0059
+          },
+          "post_edit": {
+            "steps": 60,
+            "seed": 10042,
+            "tokens_per_step": 0,
+            "final_joint_state": [
+              15.15,
+              -55.0,
+              70.0,
+              30.0,
+              10.0,
+              20.0
+            ],
+            "retention_error": 24.0733,
+            "target_error": 0.15,
+            "final_target_error": 0.15,
+            "control_latency_ms_mean": 0.0052,
+            "control_latency_ms_p95": 0.0054
+          },
+          "guards": {
+            "null_retention_guard": false,
+            "zero_gain_guard": false,
+            "retention_pass": true,
+            "gain_pass": false
+          }
+        }
+      },
+      "policies": {
+        "sla_multi_metric": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": 2.0,
+            "abort_fallback": "hold_reset_pose",
+            "guards": "zero-gain (|gain| <= 1e-12 -> slope null) and null-retention guards applied"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "split": "5k15k",
+              "retention_error_delta": 6.4166,
+              "target_error_gain": 7.4959,
+              "retention_to_gain_slope": 0.856,
+              "retention_pass": false,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "ESCALATE -> 10k10k",
+              "reason": "retention_error_delta +6.4166 > max_retention_delta 3.0"
+            },
+            {
+              "step": 2,
+              "split": "10k10k",
+              "retention_error_delta": 4.4732,
+              "target_error_gain": 5.0366,
+              "retention_to_gain_slope": 0.8881,
+              "retention_pass": false,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "ESCALATE -> 15k5k",
+              "reason": "retention_error_delta +4.4732 > max_retention_delta 3.0"
+            },
+            {
+              "step": 3,
+              "split": "15k5k",
+              "retention_error_delta": 2.3932,
+              "target_error_gain": 2.8147,
+              "retention_to_gain_slope": 0.8503,
+              "retention_pass": true,
+              "gain_pass": true,
+              "guards": {
+                "null_retention_guard": false,
+                "zero_gain_guard": false
+              },
+              "action": "SELECT (both SLAs pass)",
+              "reason": "retention_error_delta +2.3932 <= 3.0 and target_error_gain +2.8147 >= 2.0"
+            }
+          ],
+          "events": [],
+          "selected_arm": "15k5k",
+          "selected_metrics": {
+            "retention_error_delta": 2.3932,
+            "target_error_gain": 2.8147,
+            "retention_to_gain_slope": 0.8503,
+            "final_target_error": 0.0
+          }
+        },
+        "sla_conflict_probe": {
+          "note": "forced escalation one step past the SLA-selected split to exercise the gain-floor conflict path",
+          "trace": [
+            {
+              "step": 4,
+              "split": "18k2k",
+              "retention_error_delta": 1.3486,
+              "target_error_gain": 1.95,
+              "retention_to_gain_slope": 0.6916,
+              "retention_pass": true,
+              "gain_pass": false,
+              "action": "SLA_CONFLICT_GAIN_FLOOR"
+            }
+          ],
+          "events": [
+            {
+              "event": "SLA_CONFLICT_GAIN_FLOOR",
+              "split": "18k2k",
+              "conflict_target_error_gain": 1.95,
+              "conflict_retention_error_delta": 1.3486,
+              "conflict_retention_to_gain_slope": 0.6916,
+              "last_passing_split": "15k5k",
+              "abort_fallback": "hold_reset_pose",
+              "comparison": {
+                "candidate_split": "15k5k",
+                "candidate_target_gain": 2.8147,
+                "candidate_retention_delta": 2.3932,
+                "candidate_slope": 0.8503,
+                "candidate_final_target_error": 0.0,
+                "candidate_latency_mean_ms": 0.0049,
+                "hold_reset_pose": {
+                  "gate_verdict": "REJECT",
+                  "fallback": "hold_reset_pose",
+                  "target_gain": 0.0,
+                  "retention_delta": 0.0,
+                  "final_target_error": 24.5766,
+                  "latency_mean_ms": 0.0042
+                },
+                "preferred": "15k5k",
+                "reason": "last_passing_split improves adapted-regime gain (+2.8147 vs +0.0000) with bounded retention delta (+2.3932) and far lower final target error (0.0000 vs 24.5766); hold_reset_pose remains the abort fallback if no split passes."
+              },
+              "selected": "15k5k",
+              "note": "forced-escalation probe past the SLA-selected split"
+            }
+          ],
+          "selected_arm": "15k5k"
+        },
+        "naive_single_threshold_step_later": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": null,
+            "note": "retention threshold only, no gain floor; step later while retention cap holds"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "split": "5k15k",
+              "retention_error_delta": 6.4166,
+              "target_error_gain": 7.4959,
+              "retention_to_gain_slope": 0.856,
+              "retention_pass": false,
+              "gain_floor_checked": false,
+              "action": "RETENTION_FAIL -> step later"
+            },
+            {
+              "step": 2,
+              "split": "10k10k",
+              "retention_error_delta": 4.4732,
+              "target_error_gain": 5.0366,
+              "retention_to_gain_slope": 0.8881,
+              "retention_pass": false,
+              "gain_floor_checked": false,
+              "action": "RETENTION_FAIL -> step later"
+            },
+            {
+              "step": 3,
+              "split": "15k5k",
+              "retention_error_delta": 2.3932,
+              "target_error_gain": 2.8147,
+              "retention_to_gain_slope": 0.8503,
+              "retention_pass": true,
+              "gain_floor_checked": false,
+              "action": "RETENTION_PASS (step-later keeps escalating; no gain floor)"
+            },
+            {
+              "step": 4,
+              "split": "18k2k",
+              "retention_error_delta": 1.3486,
+              "target_error_gain": 1.95,
+              "retention_to_gain_slope": 0.6916,
+              "retention_pass": true,
+              "gain_floor_checked": false,
+              "action": "RETENTION_PASS (step-later keeps escalating; no gain floor)"
+            }
+          ],
+          "events": [
+            {
+              "event": "NAIVE_GAIN_FLOOR_UNDER_DELIVERY",
+              "split": "18k2k",
+              "target_error_gain": 1.95,
+              "min_target_gain": 2.0,
+              "gain_shortfall": 0.05,
+              "gain_lost_vs_sla_selected": 0.8647,
+              "slope_peak_note": "10k10k slope peak 0.8881 (highest retention-to-gain efficiency) fails the retention cap (4.4732 > 3.0); naive step-later escalation keeps stepping to 18k2k, where gain 1.9500 falls below the 2.0 floor."
+            }
+          ],
+          "selected_arm": "18k2k",
+          "under_delivers_gain_floor": true,
+          "selected_metrics": {
+            "retention_error_delta": 1.3486,
+            "target_error_gain": 1.95,
+            "retention_to_gain_slope": 0.6916,
+            "final_target_error": 0.0
+          }
+        },
+        "naive_single_threshold_early_stop": {
+          "rules": {
+            "max_retention_delta": 3.0,
+            "min_target_gain": null,
+            "note": "stop at first retention-feasible split (identical to SLA on this ladder because the gain floor does not bind at 15k5k)"
+          },
+          "selected_arm": "15k5k"
+        }
+      }
+    }
+  },
+  "pooled_ladder": {
+    "5k15k": {
+      "retention_error_delta": {
+        "mean": 6.4166,
+        "min": 6.4166,
+        "max": 6.4166,
+        "spread": 0.0
+      },
+      "target_error_gain": {
+        "mean": 7.4959,
+        "min": 7.4959,
+        "max": 7.4959,
+        "spread": 0.0
+      },
+      "retention_to_gain_slope": {
+        "mean": 0.856,
+        "min": 0.856,
+        "max": 0.856,
+        "spread": 0.0
+      },
+      "final_target_error": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "spread": 0.0
+      },
+      "latency_mean_ms": {
+        "mean": 0.0049,
+        "min": 0.0047,
+        "max": 0.005,
+        "spread": 0.0003
+      }
+    },
+    "10k10k": {
+      "retention_error_delta": {
+        "mean": 4.4732,
+        "min": 4.4732,
+        "max": 4.4732,
+        "spread": 0.0
+      },
+      "target_error_gain": {
+        "mean": 5.0366,
+        "min": 5.0366,
+        "max": 5.0366,
+        "spread": 0.0
+      },
+      "retention_to_gain_slope": {
+        "mean": 0.8881,
+        "min": 0.8881,
+        "max": 0.8881,
+        "spread": 0.0
+      },
+      "final_target_error": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "spread": 0.0
+      },
+      "latency_mean_ms": {
+        "mean": 0.0051,
+        "min": 0.0049,
+        "max": 0.0053,
+        "spread": 0.0004
+      }
+    },
+    "15k5k": {
+      "retention_error_delta": {
+        "mean": 2.3932,
+        "min": 2.3932,
+        "max": 2.3932,
+        "spread": 0.0
+      },
+      "target_error_gain": {
+        "mean": 2.8147,
+        "min": 2.8147,
+        "max": 2.8147,
+        "spread": 0.0
+      },
+      "retention_to_gain_slope": {
+        "mean": 0.8503,
+        "min": 0.8503,
+        "max": 0.8503,
+        "spread": 0.0
+      },
+      "final_target_error": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "spread": 0.0
+      },
+      "latency_mean_ms": {
+        "mean": 0.005,
+        "min": 0.0049,
+        "max": 0.0052,
+        "spread": 0.0003
+      }
+    },
+    "18k2k": {
+      "retention_error_delta": {
+        "mean": 1.3486,
+        "min": 1.3486,
+        "max": 1.3486,
+        "spread": 0.0
+      },
+      "target_error_gain": {
+        "mean": 1.95,
+        "min": 1.95,
+        "max": 1.95,
+        "spread": 0.0
+      },
+      "retention_to_gain_slope": {
+        "mean": 0.6916,
+        "min": 0.6916,
+        "max": 0.6916,
+        "spread": 0.0
+      },
+      "final_target_error": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "spread": 0.0
+      },
+      "latency_mean_ms": {
+        "mean": 0.005,
+        "min": 0.005,
+        "max": 0.0051,
+        "spread": 0.0001
+      }
+    }
+  },
+  "sla_selected_arm_per_seed": {
+    "0": "15k5k",
+    "7": "15k5k",
+    "42": "15k5k"
+  },
+  "naive_selected_arm_per_seed": {
+    "0": "18k2k",
+    "7": "18k2k",
+    "42": "18k2k"
+  },
+  "md5_verification": {
+    "command": "md5sum -c pre_run_md5.txt  (run from repo root; covers files directly under artifacts/ and all files under artifacts/nested_results/)",
+    "baseline_snapshot": "/home/sawantumrdgx/ultra-fast-wsp-lerobot-safety/artifacts/closed_loop_pilot/slope_escalation/pre_run_md5.txt",
+    "files_checked": 79,
+    "ok": 79,
+    "mismatches": 0,
+    "exit_code": 0,
+    "mismatch_lines": [],
+    "check_output": [
+      "artifacts/baseline_metrics.json: OK",
+      "artifacts/baseline.mp4: OK",
+      "artifacts/comparison_metrics.json: OK",
+      "artifacts/demo_summary.json: OK",
+      "artifacts/demo_summary.md: OK",
+      "artifacts/demo_triptych.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_10k10k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_15k5k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_18k2k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_baseline.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_rejected.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_results.json: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_10k10k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_15k5k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_18k2k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_10k10k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_15k5k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_18k2k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_5k15k.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_baseline.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_latency_gain.png: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_rejected.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_results.json: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_summary.md: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_5k15k_triptych.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_baseline.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_latency_gain.png: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_rejected.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_results.json: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_summary.md: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_retention_triptych.mp4: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_summary.md: OK",
+      "artifacts/midwsp_sweep_s0_fixedgate_triptych.mp4: OK",
+      "artifacts/nested_results/nested_grid_comparison.md: OK",
+      "artifacts/nested_results/nested_grid_results.json: OK",
+      "artifacts/nested_results/plots/generate_plots.py: OK",
+      "artifacts/nested_results/plots/plots_manifest.md: OK",
+      "artifacts/nested_results/plots/retention_vs_gain_pareto.png: OK",
+      "artifacts/nested_results/plots/retention_vs_gain_pareto.svg: OK",
+      "artifacts/nested_results/plots/seed_axis_stability_and_latency.png: OK",
+      "artifacts/nested_results/plots/seed_axis_stability_and_latency.svg: OK",
+      "artifacts/nested_results/plots/split_axis_dashboard.png: OK",
+      "artifacts/nested_results/plots/split_axis_dashboard.svg: OK",
+      "artifacts/nested_results/plots/submission_hero_summary.png: OK",
+      "artifacts/nested_results/plots/submission_hero_summary.svg: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_10k10k.mp4: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_15k5k.mp4: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_18k2k.mp4: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_5k15k.mp4: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_baseline.mp4: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_latency_gain.png: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_rejected.mp4: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_results.json: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_summary.md: OK",
+      "artifacts/nested_results/s0_fixedgate_retention_5k15k_triptych.mp4: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_10k10k.mp4: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_15k5k.mp4: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_18k2k.mp4: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_5k15k.mp4: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_baseline.mp4: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_latency_gain.png: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_rejected.mp4: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_results.json: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_summary.md: OK",
+      "artifacts/nested_results/s42_fixedgate_retention_5k15k_triptych.mp4: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_10k10k.mp4: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_15k5k.mp4: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_18k2k.mp4: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_5k15k.mp4: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_baseline.mp4: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_latency_gain.png: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_rejected.mp4: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_results.json: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_summary.md: OK",
+      "artifacts/nested_results/s7_fixedgate_retention_5k15k_triptych.mp4: OK",
+      "artifacts/smoke_frame.png: OK",
+      "artifacts/smoke_preview.mp4: OK",
+      "artifacts/wsp_rejected.mp4: OK",
+      "artifacts/wsp_verified.mp4: OK"
+    ]
+  }
+}

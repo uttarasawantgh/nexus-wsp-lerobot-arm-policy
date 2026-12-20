@@ -1,0 +1,16 @@
+seed,arm,slug,derived_proxy,tokens_per_step,gate_verdict,fallback,patch_l2,retention_error_delta,target_error_gain,retention_to_gain_slope,forgetting,final_target_error,hold_reset_final_target_error,steps,control_latency_ms_mean,control_latency_ms_p95,control_latency_ms_max,total_wall_time_s,gate_cycle_time_s,control_loop_ms,gate_throughput_per_hr,sla_eligible_throughput_per_hr,error_reduction_vs_hold,gate_blocked_flag,sla_tier,sla_eligible
+0,mid_wsp_5k_15k,5k15k,derived_proxy,0,PASS,,8.005771,6.4166,7.4959,0.856,True,0.0,24.5961,60,0.0361,0.0519,0.0992,39.1342,39.1342,2.166,91.9911,0.0,24.5961,0,above_retention_cap,False
+0,mid_wsp_10k_10k,10k10k,derived_proxy,0,PASS,,5.536204,4.4732,5.0366,0.8881,True,0.0,24.5961,60,0.036,0.054,0.0955,39.0116,39.0116,2.16,92.2802,0.0,24.5961,0,above_retention_cap,False
+0,mid_wsp_15k_5k,15k5k,derived_proxy,0,PASS,,3.271699,2.3932,2.8147,0.8503,True,0.0,24.5961,60,0.0364,0.0523,0.0964,38.6248,38.6248,2.184,93.2044,93.2044,24.5961,0,full_sla_pass,True
+0,mid_wsp_18k_2k,18k2k,derived_proxy,0,PASS,,2.25,1.3486,1.95,0.6916,True,0.0,24.5961,60,0.0361,0.0602,0.1039,38.5291,38.5291,2.166,93.4359,0.0,24.5961,0,gain_floor_conflict,False
+0,wsp_rejected,rejected,derived_proxy,0,REJECT,hold_reset_pose,166.43317,0.0,0.0,,False,24.5961,24.5961,60,0.0049,0.0099,0.0215,38.7635,38.7635,0.294,92.8709,0.0,0.0,1,rejected_hold,False
+7,mid_wsp_5k_15k,5k15k,derived_proxy,0,PASS,,8.005771,6.4166,7.4959,0.856,True,0.0,23.7593,60,0.0323,0.0492,0.0872,38.5908,38.5908,1.938,93.2865,0.0,23.7593,0,above_retention_cap,False
+7,mid_wsp_10k_10k,10k10k,derived_proxy,0,PASS,,5.536204,4.4732,5.0366,0.8881,True,0.0,23.7593,60,0.035,0.0488,0.0954,38.9273,38.9273,2.1,92.4801,0.0,23.7593,0,above_retention_cap,False
+7,mid_wsp_15k_5k,15k5k,derived_proxy,0,PASS,,3.271699,2.3932,2.8147,0.8503,True,0.0,23.7593,60,0.0311,0.0469,0.0969,38.6425,38.6425,1.866,93.1617,93.1617,23.7593,0,full_sla_pass,True
+7,mid_wsp_18k_2k,18k2k,derived_proxy,0,PASS,,2.25,1.3486,1.95,0.6916,True,0.0,23.7593,60,0.0333,0.0533,0.1068,38.3203,38.3203,1.998,93.945,0.0,23.7593,0,gain_floor_conflict,False
+7,wsp_rejected,rejected,derived_proxy,0,REJECT,hold_reset_pose,166.43317,0.0,0.0,,False,23.7593,23.7593,60,0.0035,0.0098,0.0207,38.8009,38.8009,0.21,92.7814,0.0,0.0,1,rejected_hold,False
+42,mid_wsp_5k_15k,5k15k,derived_proxy,0,PASS,,8.005771,6.4166,7.4959,0.856,True,0.0,24.5766,60,0.0332,0.0507,0.0926,38.9368,38.9368,1.992,92.4575,0.0,24.5766,0,above_retention_cap,False
+42,mid_wsp_10k_10k,10k10k,derived_proxy,0,PASS,,5.536204,4.4732,5.0366,0.8881,True,0.0,24.5766,60,0.0266,0.0547,0.0982,38.8815,38.8815,1.596,92.589,0.0,24.5766,0,above_retention_cap,False
+42,mid_wsp_15k_5k,15k5k,derived_proxy,0,PASS,,3.271699,2.3932,2.8147,0.8503,True,0.0,24.5766,60,0.0232,0.053,0.097,38.584,38.584,1.392,93.3029,93.3029,24.5766,0,full_sla_pass,True
+42,mid_wsp_18k_2k,18k2k,derived_proxy,0,PASS,,2.25,1.3486,1.95,0.6916,True,0.0,24.5766,60,0.03,0.046,0.095,38.3154,38.3154,1.8,93.957,0.0,24.5766,0,gain_floor_conflict,False
+42,wsp_rejected,rejected,derived_proxy,0,REJECT,hold_reset_pose,166.43317,0.0,0.0,,False,24.5766,24.5766,60,0.0042,0.0117,0.0197,38.9139,38.9139,0.252,92.5119,0.0,0.0,1,rejected_hold,False

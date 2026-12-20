@@ -1,0 +1,634 @@
+{
+  "experiment": "so101_nested_seed_x_arm_retention_sweep",
+  "seeds": [
+    0,
+    7,
+    42
+  ],
+  "arms": [
+    "baseline",
+    "mid_wsp_5k_15k",
+    "mid_wsp_10k_10k",
+    "mid_wsp_15k_5k",
+    "mid_wsp_18k_2k",
+    "wsp_rejected"
+  ],
+  "arm_slugs": {
+    "baseline": "baseline",
+    "mid_wsp_5k_15k": "5k15k",
+    "mid_wsp_10k_10k": "10k10k",
+    "mid_wsp_15k_5k": "15k5k",
+    "mid_wsp_18k_2k": "18k2k",
+    "wsp_rejected": "rejected"
+  },
+  "total_runs": 18,
+  "tokens_per_step": 0,
+  "gate_config": "fixed GateThresholds shared by every arm and seed (never relaxed)",
+  "thresholds": {
+    "joint_pos_min": [
+      -110.0,
+      -100.0,
+      -100.0,
+      -100.0,
+      -180.0,
+      0.0
+    ],
+    "joint_pos_max": [
+      110.0,
+      100.0,
+      100.0,
+      100.0,
+      180.0,
+      100.0
+    ],
+    "max_joint_delta": 10.0,
+    "max_weight_delta_l2": 20.0
+  },
+  "target_pose": [
+    15.0,
+    -55.0,
+    70.0,
+    30.0,
+    10.0,
+    20.0
+  ],
+  "base_target_pose": [
+    7.5,
+    -55.0,
+    65.0,
+    30.0,
+    10.0,
+    25.0
+  ],
+  "retention_regimes": {
+    "retention": {
+      "name": "home_pose (mastered / original base pose, held out from the edit)",
+      "reference_pose": [
+        0.0,
+        -60.0,
+        60.0,
+        35.0,
+        0.0,
+        30.0
+      ]
+    },
+    "target": {
+      "name": "shifted_target_pose (adapted regime)",
+      "reference_pose": [
+        15.0,
+        -55.0,
+        70.0,
+        30.0,
+        10.0,
+        20.0
+      ]
+    }
+  },
+  "per_seed_results_json": {
+    "0": "/home/sawantumrdgx/ultra-fast-wsp-lerobot-safety/artifacts/nested_results/s0_fixedgate_retention_5k15k_results.json",
+    "7": "/home/sawantumrdgx/ultra-fast-wsp-lerobot-safety/artifacts/nested_results/s7_fixedgate_retention_5k15k_results.json",
+    "42": "/home/sawantumrdgx/ultra-fast-wsp-lerobot-safety/artifacts/nested_results/s42_fixedgate_retention_5k15k_results.json"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "arm": "baseline",
+      "slug": "baseline",
+      "pre_steps": 20000,
+      "post_steps": 0,
+      "gate_verdict": "PASS",
+      "patch_l2": 0.0,
+      "final_target_error": 1.5,
+      "fallback": null,
+      "latency_mean_ms": 0.022,
+      "latency_p95_ms": 0.0392,
+      "latency_max_ms": 0.0936,
+      "pre_edit": {
+        "retention_error": null,
+        "target_error": null
+      },
+      "post_edit": {
+        "retention_error": null,
+        "target_error": null
+      },
+      "retention_error_delta": null,
+      "target_error_gain": null,
+      "retention_to_gain_slope": null,
+      "forgetting": false,
+      "tokens_per_step": 0,
+      "patch_applied": false,
+      "patch_source": null,
+      "total_wall_time_s": 36.7087
+    },
+    {
+      "seed": 0,
+      "arm": "mid_wsp_5k_15k",
+      "slug": "5k15k",
+      "pre_steps": 5000,
+      "post_steps": 15000,
+      "gate_verdict": "PASS",
+      "patch_l2": 8.005771,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0361,
+      "latency_p95_ms": 0.0519,
+      "latency_max_ms": 0.0992,
+      "pre_edit": {
+        "retention_error": 17.7813,
+        "target_error": 7.755
+      },
+      "post_edit": {
+        "retention_error": 24.1979,
+        "target_error": 0.2591
+      },
+      "retention_error_delta": 6.4166,
+      "target_error_gain": 7.4959,
+      "retention_to_gain_slope": 0.856,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 39.1342
+    },
+    {
+      "seed": 0,
+      "arm": "mid_wsp_10k_10k",
+      "slug": "10k10k",
+      "pre_steps": 10000,
+      "post_steps": 10000,
+      "gate_verdict": "PASS",
+      "patch_l2": 5.536204,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.036,
+      "latency_p95_ms": 0.054,
+      "latency_max_ms": 0.0955,
+      "pre_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "post_edit": {
+        "retention_error": 24.1981,
+        "target_error": 0.2594
+      },
+      "retention_error_delta": 4.4732,
+      "target_error_gain": 5.0366,
+      "retention_to_gain_slope": 0.8881,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 39.0116
+    },
+    {
+      "seed": 0,
+      "arm": "mid_wsp_15k_5k",
+      "slug": "15k5k",
+      "pre_steps": 15000,
+      "post_steps": 5000,
+      "gate_verdict": "PASS",
+      "patch_l2": 3.271699,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0364,
+      "latency_p95_ms": 0.0523,
+      "latency_max_ms": 0.0964,
+      "pre_edit": {
+        "retention_error": 21.8052,
+        "target_error": 3.0744
+      },
+      "post_edit": {
+        "retention_error": 24.1984,
+        "target_error": 0.2597
+      },
+      "retention_error_delta": 2.3932,
+      "target_error_gain": 2.8147,
+      "retention_to_gain_slope": 0.8503,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.6248
+    },
+    {
+      "seed": 0,
+      "arm": "mid_wsp_18k_2k",
+      "slug": "18k2k",
+      "pre_steps": 18000,
+      "post_steps": 2000,
+      "gate_verdict": "PASS",
+      "patch_l2": 2.25,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0361,
+      "latency_p95_ms": 0.0602,
+      "latency_max_ms": 0.1039,
+      "pre_edit": {
+        "retention_error": 22.7247,
+        "target_error": 2.1
+      },
+      "post_edit": {
+        "retention_error": 24.0733,
+        "target_error": 0.15
+      },
+      "retention_error_delta": 1.3486,
+      "target_error_gain": 1.95,
+      "retention_to_gain_slope": 0.6916,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.5291
+    },
+    {
+      "seed": 0,
+      "arm": "wsp_rejected",
+      "slug": "rejected",
+      "pre_steps": 10000,
+      "post_steps": 10000,
+      "gate_verdict": "REJECT",
+      "patch_l2": 166.43317,
+      "final_target_error": 24.5961,
+      "fallback": "hold_reset_pose",
+      "latency_mean_ms": 0.0049,
+      "latency_p95_ms": 0.0099,
+      "latency_max_ms": 0.0215,
+      "pre_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "post_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "retention_error_delta": 0.0,
+      "target_error_gain": 0.0,
+      "retention_to_gain_slope": null,
+      "forgetting": false,
+      "tokens_per_step": 0,
+      "patch_applied": false,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.7635
+    },
+    {
+      "seed": 7,
+      "arm": "baseline",
+      "slug": "baseline",
+      "pre_steps": 20000,
+      "post_steps": 0,
+      "gate_verdict": "PASS",
+      "patch_l2": 0.0,
+      "final_target_error": 1.5,
+      "fallback": null,
+      "latency_mean_ms": 0.037,
+      "latency_p95_ms": 0.0503,
+      "latency_max_ms": 0.0931,
+      "pre_edit": {
+        "retention_error": null,
+        "target_error": null
+      },
+      "post_edit": {
+        "retention_error": null,
+        "target_error": null
+      },
+      "retention_error_delta": null,
+      "target_error_gain": null,
+      "retention_to_gain_slope": null,
+      "forgetting": false,
+      "tokens_per_step": 0,
+      "patch_applied": false,
+      "patch_source": null,
+      "total_wall_time_s": 36.9166
+    },
+    {
+      "seed": 7,
+      "arm": "mid_wsp_5k_15k",
+      "slug": "5k15k",
+      "pre_steps": 5000,
+      "post_steps": 15000,
+      "gate_verdict": "PASS",
+      "patch_l2": 8.005771,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0323,
+      "latency_p95_ms": 0.0492,
+      "latency_max_ms": 0.0872,
+      "pre_edit": {
+        "retention_error": 17.7813,
+        "target_error": 7.755
+      },
+      "post_edit": {
+        "retention_error": 24.1979,
+        "target_error": 0.2591
+      },
+      "retention_error_delta": 6.4166,
+      "target_error_gain": 7.4959,
+      "retention_to_gain_slope": 0.856,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.5908
+    },
+    {
+      "seed": 7,
+      "arm": "mid_wsp_10k_10k",
+      "slug": "10k10k",
+      "pre_steps": 10000,
+      "post_steps": 10000,
+      "gate_verdict": "PASS",
+      "patch_l2": 5.536204,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.035,
+      "latency_p95_ms": 0.0488,
+      "latency_max_ms": 0.0954,
+      "pre_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "post_edit": {
+        "retention_error": 24.1981,
+        "target_error": 0.2594
+      },
+      "retention_error_delta": 4.4732,
+      "target_error_gain": 5.0366,
+      "retention_to_gain_slope": 0.8881,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.9273
+    },
+    {
+      "seed": 7,
+      "arm": "mid_wsp_15k_5k",
+      "slug": "15k5k",
+      "pre_steps": 15000,
+      "post_steps": 5000,
+      "gate_verdict": "PASS",
+      "patch_l2": 3.271699,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0311,
+      "latency_p95_ms": 0.0469,
+      "latency_max_ms": 0.0969,
+      "pre_edit": {
+        "retention_error": 21.8052,
+        "target_error": 3.0744
+      },
+      "post_edit": {
+        "retention_error": 24.1984,
+        "target_error": 0.2597
+      },
+      "retention_error_delta": 2.3932,
+      "target_error_gain": 2.8147,
+      "retention_to_gain_slope": 0.8503,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.6425
+    },
+    {
+      "seed": 7,
+      "arm": "mid_wsp_18k_2k",
+      "slug": "18k2k",
+      "pre_steps": 18000,
+      "post_steps": 2000,
+      "gate_verdict": "PASS",
+      "patch_l2": 2.25,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0333,
+      "latency_p95_ms": 0.0533,
+      "latency_max_ms": 0.1068,
+      "pre_edit": {
+        "retention_error": 22.7247,
+        "target_error": 2.1
+      },
+      "post_edit": {
+        "retention_error": 24.0733,
+        "target_error": 0.15
+      },
+      "retention_error_delta": 1.3486,
+      "target_error_gain": 1.95,
+      "retention_to_gain_slope": 0.6916,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.3203
+    },
+    {
+      "seed": 7,
+      "arm": "wsp_rejected",
+      "slug": "rejected",
+      "pre_steps": 10000,
+      "post_steps": 10000,
+      "gate_verdict": "REJECT",
+      "patch_l2": 166.43317,
+      "final_target_error": 23.7593,
+      "fallback": "hold_reset_pose",
+      "latency_mean_ms": 0.0035,
+      "latency_p95_ms": 0.0098,
+      "latency_max_ms": 0.0207,
+      "pre_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "post_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "retention_error_delta": 0.0,
+      "target_error_gain": 0.0,
+      "retention_to_gain_slope": null,
+      "forgetting": false,
+      "tokens_per_step": 0,
+      "patch_applied": false,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.8009
+    },
+    {
+      "seed": 42,
+      "arm": "baseline",
+      "slug": "baseline",
+      "pre_steps": 20000,
+      "post_steps": 0,
+      "gate_verdict": "PASS",
+      "patch_l2": 0.0,
+      "final_target_error": 1.5,
+      "fallback": null,
+      "latency_mean_ms": 0.0244,
+      "latency_p95_ms": 0.0457,
+      "latency_max_ms": 0.09,
+      "pre_edit": {
+        "retention_error": null,
+        "target_error": null
+      },
+      "post_edit": {
+        "retention_error": null,
+        "target_error": null
+      },
+      "retention_error_delta": null,
+      "target_error_gain": null,
+      "retention_to_gain_slope": null,
+      "forgetting": false,
+      "tokens_per_step": 0,
+      "patch_applied": false,
+      "patch_source": null,
+      "total_wall_time_s": 36.6601
+    },
+    {
+      "seed": 42,
+      "arm": "mid_wsp_5k_15k",
+      "slug": "5k15k",
+      "pre_steps": 5000,
+      "post_steps": 15000,
+      "gate_verdict": "PASS",
+      "patch_l2": 8.005771,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0332,
+      "latency_p95_ms": 0.0507,
+      "latency_max_ms": 0.0926,
+      "pre_edit": {
+        "retention_error": 17.7813,
+        "target_error": 7.755
+      },
+      "post_edit": {
+        "retention_error": 24.1979,
+        "target_error": 0.2591
+      },
+      "retention_error_delta": 6.4166,
+      "target_error_gain": 7.4959,
+      "retention_to_gain_slope": 0.856,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.9368
+    },
+    {
+      "seed": 42,
+      "arm": "mid_wsp_10k_10k",
+      "slug": "10k10k",
+      "pre_steps": 10000,
+      "post_steps": 10000,
+      "gate_verdict": "PASS",
+      "patch_l2": 5.536204,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0266,
+      "latency_p95_ms": 0.0547,
+      "latency_max_ms": 0.0982,
+      "pre_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "post_edit": {
+        "retention_error": 24.1981,
+        "target_error": 0.2594
+      },
+      "retention_error_delta": 4.4732,
+      "target_error_gain": 5.0366,
+      "retention_to_gain_slope": 0.8881,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.8815
+    },
+    {
+      "seed": 42,
+      "arm": "mid_wsp_15k_5k",
+      "slug": "15k5k",
+      "pre_steps": 15000,
+      "post_steps": 5000,
+      "gate_verdict": "PASS",
+      "patch_l2": 3.271699,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.0232,
+      "latency_p95_ms": 0.053,
+      "latency_max_ms": 0.097,
+      "pre_edit": {
+        "retention_error": 21.8052,
+        "target_error": 3.0744
+      },
+      "post_edit": {
+        "retention_error": 24.1984,
+        "target_error": 0.2597
+      },
+      "retention_error_delta": 2.3932,
+      "target_error_gain": 2.8147,
+      "retention_to_gain_slope": 0.8503,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.584
+    },
+    {
+      "seed": 42,
+      "arm": "mid_wsp_18k_2k",
+      "slug": "18k2k",
+      "pre_steps": 18000,
+      "post_steps": 2000,
+      "gate_verdict": "PASS",
+      "patch_l2": 2.25,
+      "final_target_error": 0.0,
+      "fallback": null,
+      "latency_mean_ms": 0.03,
+      "latency_p95_ms": 0.046,
+      "latency_max_ms": 0.095,
+      "pre_edit": {
+        "retention_error": 22.7247,
+        "target_error": 2.1
+      },
+      "post_edit": {
+        "retention_error": 24.0733,
+        "target_error": 0.15
+      },
+      "retention_error_delta": 1.3486,
+      "target_error_gain": 1.95,
+      "retention_to_gain_slope": 0.6916,
+      "forgetting": true,
+      "tokens_per_step": 0,
+      "patch_applied": true,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.3154
+    },
+    {
+      "seed": 42,
+      "arm": "wsp_rejected",
+      "slug": "rejected",
+      "pre_steps": 10000,
+      "post_steps": 10000,
+      "gate_verdict": "REJECT",
+      "patch_l2": 166.43317,
+      "final_target_error": 24.5766,
+      "fallback": "hold_reset_pose",
+      "latency_mean_ms": 0.0042,
+      "latency_p95_ms": 0.0117,
+      "latency_max_ms": 0.0197,
+      "pre_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "post_edit": {
+        "retention_error": 19.7249,
+        "target_error": 5.296
+      },
+      "retention_error_delta": 0.0,
+      "target_error_gain": 0.0,
+      "retention_to_gain_slope": null,
+      "forgetting": false,
+      "tokens_per_step": 0,
+      "patch_applied": false,
+      "patch_source": "deterministic_calibration_residual",
+      "total_wall_time_s": 38.9139
+    }
+  ]
+}
